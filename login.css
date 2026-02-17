@@ -1,0 +1,108 @@
+:root {
+  --ink: #16243a;
+  --muted: #51617a;
+  --brand: #0b7188;
+  --line: #d4ddef;
+  --panel: #ffffffde;
+  --danger: #c84747;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, #d8ecff 0, transparent 33%),
+    radial-gradient(circle at 88% 20%, #ffe8ce 0, transparent 35%),
+    linear-gradient(158deg, #f1f6ff, #f7f1e7);
+}
+
+.login-layout {
+  width: min(460px, 92%);
+}
+
+.login-card {
+  padding: 1.3rem;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--panel);
+  box-shadow:
+    0 20px 38px rgba(22, 38, 65, 0.12),
+    inset 0 1px 0 #fff;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.82rem;
+  color: var(--brand);
+}
+
+h1 {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+}
+
+.subtitle {
+  margin: 0.55rem auto 1.1rem;
+  max-width: 320px;
+  color: var(--muted);
+}
+
+.google-btn {
+  width: 100%;
+  border: 1px solid #bdd2ef;
+  border-radius: 999px;
+  background: #fff;
+  color: #243a56;
+  padding: 0.72rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.google-btn:hover {
+  transform: translateY(-1px);
+  border-color: #8fb9ec;
+  box-shadow: 0 10px 20px rgba(30, 83, 145, 0.14);
+}
+
+.google-btn:disabled {
+  cursor: not-allowed;
+  transform: none;
+  opacity: 0.78;
+}
+
+.g-mark {
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(130deg, #3b82f6, #ef4444, #f59e0b, #10b981);
+}
+
+.message {
+  min-height: 1.3rem;
+  margin: 0.8rem 0 0;
+  color: var(--danger);
+  font-size: 0.95rem;
+}

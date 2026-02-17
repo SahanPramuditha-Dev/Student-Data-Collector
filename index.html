@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Data Collector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <p class="eyebrow">School Desk</p>
+      <h1>Student Data Collector</h1>
+      <p class="tagline">Collect, review, and manage student records from one clean dashboard.</p>
+      <div class="auth-strip">
+        <span id="signed-in-user" class="signed-user"></span>
+        <button id="logout-btn" class="logout-btn" type="button">Sign Out</button>
+      </div>
+    </header>
+
+    <section class="card add-card">
+      <h2>Add Student</h2>
+      <form id="student-form">
+        <div class="field-row">
+          <label for="student-name">Full Name</label>
+          <input id="student-name" name="name" type="text" placeholder="Enter full name" required />
+        </div>
+
+        <div class="field-row">
+          <label for="student-id">Student ID</label>
+          <input id="student-id" name="studentId" type="text" placeholder="e.g., STU-1001" required />
+        </div>
+
+        <div class="field-row">
+          <label for="student-contact">Contact Number</label>
+          <input id="student-contact" name="contact" type="tel" placeholder="e.g., 0771234567" required />
+        </div>
+
+        <div class="field-row">
+          <label for="student-email">Email</label>
+          <input id="student-email" name="email" type="email" placeholder="student@example.com" required />
+        </div>
+
+        <div class="field-row">
+          <label for="student-university">University</label>
+          <select id="student-university" name="university" required>
+            <option value="">Select university</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <label for="student-faculty">Faculty</label>
+          <select id="student-faculty" name="faculty" required disabled>
+            <option value="">Select faculty</option>
+          </select>
+        </div>
+
+        <div class="field-row span-2">
+          <label for="student-department">Department</label>
+          <select id="student-department" name="department" required disabled>
+            <option value="">Select department</option>
+          </select>
+        </div>
+
+        <div class="field-row span-2">
+          <label for="student-year">Academic Year</label>
+          <select id="student-year" name="year" required>
+            <option value="">Select academic year</option>
+            <option value="1st Year">1st Year</option>
+            <option value="2nd Year">2nd Year</option>
+            <option value="3rd Year">3rd Year</option>
+            <option value="4th Year">4th Year</option>
+          </select>
+        </div>
+
+        <div class="form-actions span-2">
+          <button type="submit">Save Student</button>
+          <button id="cancel-edit-btn" class="secondary-btn" type="button" hidden>Cancel Edit</button>
+        </div>
+      </form>
+      <p id="message" class="message" aria-live="polite"></p>
+    </section>
+
+    <section class="card list-card">
+      <div class="section-head">
+        <h2>Saved Students</h2>
+        <span id="student-count" class="count-pill">0 records</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Student ID</th>
+              <th>Contact</th>
+              <th>Email</th>
+              <th>University</th>
+              <th>Faculty</th>
+              <th>Department</th>
+              <th>Year</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="student-list">
+            <tr>
+              <td colspan="9" class="empty">No student records yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
